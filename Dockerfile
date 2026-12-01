@@ -4,7 +4,7 @@
 # so bats runs each test about a third faster here.
 #
 # $ docker run --rm -it --entrypoint bash exercism/jq-test-runner
-# $ bash --version   # => GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)
+# $ bash --version   # => /usr/bin/bash
 # $ bats --version   # => Bats 1.13.0
 # $ jq --version     # => jq-1.8.2
 
