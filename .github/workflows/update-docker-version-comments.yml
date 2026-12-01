@@ -73,30 +73,32 @@ jobs:
           # Update bash version comment
           content = re.sub(
               r'# \$ bash --version   # => .+',
-              f'# $ bash --version   # => {os.environ["BASH"]}',
+              f'# $ bash --version   # => {os.environ["TOOL_BASH"]}',
               content
           )
           
           # Update bats version comment
           content = re.sub(
               r'# \$ bats --version   # => .+',
-              f'# $ bats --version   # => {os.environ["BATS"]}',
+              f'# $ bats --version   # => {os.environ["TOOL_BATS"]}',
               content
           )
           
           # Update jq version comment
           content = re.sub(
               r'# \$ jq --version     # => .+',
-              f'# $ jq --version     # => {os.environ["JQ"]}',
+              f'# $ jq --version     # => {os.environ["TOOL_JQ"]}',
               content
           )
           
           dockerfile.write_text(content)
           PYTHON_EOF
+        # Bash sets its own BASH variable to the shell's path when it starts, so
+        # these names avoid it.
         env:
-          BASH: ${{ steps.versions.outputs.bash }}
-          BATS: ${{ steps.versions.outputs.bats }}
-          JQ: ${{ steps.versions.outputs.jq }}
+          TOOL_BASH: ${{ steps.versions.outputs.bash }}
+          TOOL_BATS: ${{ steps.versions.outputs.bats }}
+          TOOL_JQ: ${{ steps.versions.outputs.jq }}
 
       # Check if the Dockerfile was actually modified
       - name: Check if Dockerfile changed
