@@ -9,11 +9,14 @@ on:
     types: [closed]
     paths:
       - 'Dockerfile'
+  # Lets a maintainer run the check by hand, for example after changing this
+  # workflow.
+  workflow_dispatch:
 
 jobs:
   check-dockerfile-comments:
-    # Only run when a Dependabot PR is merged into main
-    if: github.event.pull_request.merged == true && github.event.pull_request.user.login == 'dependabot[bot]'
+    # Run when a Dependabot PR is merged into main, or when started by hand
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged == true && github.event.pull_request.user.login == 'dependabot[bot]')
     runs-on: ubuntu-latest
 
     steps:
