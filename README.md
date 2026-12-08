@@ -77,7 +77,8 @@ To build the tarball locally:
 
 It needs GNU tar, because the archive has to be byte-identical between runs: the published path is derived from its hash.
 
-Publishing happens in `.github/workflows/publish-clientside.yml`, which runs after a successful Deploy so that the Docker image and the browser tarball always come from the same commit.
+Publishing happens in `.github/workflows/publish-clientside.yml`.
+While the browser runner is switched off, it runs only when started by hand, and CI doesn't run the suite in the browser.
 
 [test-runners]: https://github.com/exercism/docs/tree/main/building/tooling/test-runners
 [tooling]: https://github.com/exercism/clientside-tooling
