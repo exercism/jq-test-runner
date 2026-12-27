@@ -13,9 +13,9 @@
 # First runs the tests with bats and saves the TAP output,
 # then parses that TAP file to produce the JSON file.
 
-# the version of the test-runner interface:
+# the features of the test-runner interface that this runner supports:
 # https://exercism.org/docs/building/tooling/test-runners/interface
-INTERFACE_VERSION=3
+FEATURES='{"tests": ["results_per_test", "task_ids"]}'
 
 main() {
     echo "Running exercise tests for JQ"
@@ -222,10 +222,10 @@ error() {
     echo "This probably means there was an error running the tests."
 
     jq  --null-input \
-        --argjson version "$INTERFACE_VERSION" \
+        --argjson features "$FEATURES" \
         --arg status "error" \
         --arg message "$(< "$output_file")" \
-        '{version: $version, status: $status, message: $message}'
+        '{features: $features, status: $status, message: $message}'
 
     echo "Wrote error report to $json_result_file"
 }
@@ -251,11 +251,11 @@ print_report() {
     local status=$1
     shift
     jq  --null-input \
-        --argjson version "$INTERFACE_VERSION" \
+        --argjson features "$FEATURES" \
         --argjson tools "$(tool_versions)" \
         --arg status "$status" \
         '{
-            version: $version,
+            features: $features,
             status: $status,
             "test-environment": $tools,
             tests: [
